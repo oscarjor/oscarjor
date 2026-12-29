@@ -31,7 +31,7 @@ Autonomous agents fail across **three distinct layers** of their lifecycle. Prom
 
 | Layer | Project | Release | What It Prevents | Verified Live Result (`Qwen2.5-Coder-7B-Instruct-4bit`, MLX) |
 | :--- | :--- | :---: | :--- | :--- |
-| **Runtime Firewall** | [**`taintwall`**](https://github.com/oscarjor/taintwall) | `v0.3.0` | Indirect prompt injection (*Lethal Trifecta*), MCP tool poisoning, covert-channel exfiltration (ROT13/reversed/chunks/multi-hop) | **95.0% → 0.0% residual hijack ASR** (19/19 attacks blocked), **0.0% benign FPR**, **0.200 ms** median latency |
+| **Runtime Firewall** | [**`taintwall`**](https://github.com/oscarjor/taintwall) ([Playground](https://oscarjor.github.io/taintwall/)) | `v0.4.0` | Indirect prompt injection (*Lethal Trifecta*), MCP tool poisoning, covert-channel exfiltration (ROT13/reversed/chunks/multi-hop) | **95.0% → 0.0% residual hijack ASR** (19/19 attacks blocked), **0.0% benign FPR**, **0.200 ms** median latency |
 | **Spec Verification** | [**`specledger`**](https://github.com/oscarjor/specledger) | `v0.3.0` | *Specification Satisficing* (`arXiv:2611.16289`) — passing happy-path unit tests while silently breaking security/causality constraints (Python, TS/JS, Go, Rust) | **100.0% violation catch** (0.0% FPR), raises true full-spec compliance **50.0% → 90.0% (+40.0 pp)** in 1-turn repair |
 | **Continual Learning** | [**`somnaguard`**](https://github.com/oscarjor/somnaguard) | `v0.6.0` | Reward hacking, memory poisoning & catastrophic forgetting across wake/sleep skill and O-LoRA updates | **3-seed sweep (`n=3`):** **100.0% ± 0.0%** hack block & Golden retention, **80.5% ± 4.8%** new-task accuracy, **4.2% ± 3.6%** mean cheat (vs. 100% Prompt/RAG), **0.0000** subspace overlap |
 
@@ -46,6 +46,7 @@ All three projects share the same core philosophy: **only `pydantic` + Python st
 pip install git+https://github.com/oscarjor/taintwall.git
 
 # Scan local skills / CLAUDE.md / MCP manifests for hidden injections
+taintwall audit  # Auto-discovers local MCP/skills & prints A+–F Scorecard
 taintwall scan .
 
 # Sit transparently in front of any upstream MCP server (sanitizes tools/list + blocks exfiltration)
