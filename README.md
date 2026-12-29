@@ -43,7 +43,7 @@ All three projects share the same core philosophy: **only `pydantic` + Python st
 
 ### 1. Wrap any MCP server behind an unbypassable taint firewall ([TaintWall](https://github.com/oscarjor/taintwall))
 ```bash
-pip install git+https://github.com/oscarjor/taintwall.git
+pip install taintwall  # or zero-install: uvx taintwall audit
 
 # Scan local skills / CLAUDE.md / MCP manifests for hidden injections
 taintwall audit  # Auto-discovers local MCP/skills & prints A+–F Scorecard
