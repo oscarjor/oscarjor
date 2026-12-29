@@ -55,7 +55,7 @@ taintwall mcp proxy -- npx -y @modelcontextprotocol/server-filesystem .
 
 ### 2. Catch silent specification cheating across Python, TS/JS, Go & Rust ([SpecLedger](https://github.com/oscarjor/specledger))
 ```bash
-pip install git+https://github.com/oscarjor/specledger.git
+pip install specledger
 
 # Run interactive polyglot demo & inspect SHA-256 Proof Certificates
 specledger demo --lang ts
@@ -66,6 +66,7 @@ specledger hook install --target claude-code
 
 ### 3. Add verified wake/sleep learning to any agent in 5 lines ([SomnaGuard](https://github.com/oscarjor/somnaguard))
 ```python
+# pip install somnaguard
 from somnaguard import SomnaGuardAgent
 
 agent = SomnaGuardAgent.from_openai_client(client, model="gpt-4o", db_path="memory.db")
